@@ -1,0 +1,191 @@
+ /* ============================
+   FUNDAL GENERAL TRANSPARENT
+============================ */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    overflow: hidden;
+}
+
+/* ============================
+   MONSTER AREA (GIF)
+============================ */
+#monsterArea {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent !important;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    pointer-events: none;
+}
+
+/* ============================
+   REPLICI (pe GIF)
+============================ */
+#monsterSpeech {
+    position: absolute;
+    top: 35%;
+    width: 100%;
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #fffbe6;
+    text-shadow: 
+        0 0 12px #fffbe6,
+        0 0 25px #ffd700,
+        0 0 45px #ffea00;
+ 
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* ============================
+   CUVÂNT MASCAT (mare, clar)
+============================ */
+#letters {
+    position: absolute;
+    bottom: 25%;
+    width: 100%;
+    text-align: center;
+    font-size: 64px;
+    font-weight: bold;
+    letter-spacing: 12px;
+    color: #ffffff;
+    text-shadow: 0 0 15px #ff00ff, 0 0 35px #ff00ff;
+}
+
+.letters-pop {
+    animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.8); }
+    100% { transform: scale(1); }
+}
+
+/* ============================
+   BARA DE VIAȚĂ VERTICALĂ
+   LIPITĂ DE GIF (STÂNGA)
+============================ */
+#healthBar {
+    position: absolute !important;
+
+    /* GIF-ul este centrat → bara trebuie să fie la stânga lui */
+    left: calc(50% - 380px) !important;
+    /* Ajustezi 420px dacă GIF-ul e mai mic/mare */
+
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+
+    width: 24px !important;
+    height: 50% !important;
+
+    background: rgba(255,255,255,0.15) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    z-index: 9999 !important;
+}
+
+/* Umplerea verticală */
+#healthBarFill {
+    position: absolute !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(180deg, #00ff00, #00cc00) !important;
+    transition: height 0.35s ease !important;
+}
+
+/* Culori warning/danger */
+.health-warning {
+    background: linear-gradient(180deg, #ffcc00, #ff9900) !important;
+}
+
+.health-danger {
+    background: linear-gradient(180deg, #ff0000, #cc0000) !important;
+}
+
+/* Procentaj în interior */
+#healthPercent {
+    position: absolute !important;
+    top: 6px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    text-shadow: 0 0 6px #000 !important;
+    pointer-events: none !important;
+    z-index: 10000 !important;
+}
+
+/* ============================
+   TIMER (sub GIF)
+============================ */
+#timer {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 42px;
+    font-weight: bold;
+    color: #fffbe6;
+    text-shadow: 
+        0 0 12px #fffbe6,
+        0 0 25px #ffd700;
+
+.timer-danger {
+    color: #ff0000 !important;
+    text-shadow: 0 0 15px #ff0000;
+}
+
+/* ============================
+   SCORE BOX
+============================ */
+#scoreBox {
+    position: absolute;
+    top: 20%;
+    right: 5%;
+    padding: 15px 20px;
+    background: rgba(0,0,0,0.35);
+    border: 2px solid #00eaff;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 22px;
+    display: none;
+    text-shadow: 0 0 10px #00eaff;
+}
+
+.scorebox-pop {
+    animation: pop 0.25s ease;
+}
+
+/* ============================
+   EFECTE MONSTRU
+============================ */
+.monster-hit {
+    filter: brightness(1.4);
+}
+
+.monster-shake-strong {
+    animation: shakeStrong 0.35s ease;
+}
+
+@keyframes shakeStrong {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-10px, 5px); }
+    50% { transform: translate(10px, -5px); }
+    75% { transform: translate(-8px, 4px); }
+    100% { transform: translate(0, 0); }
+}
+
+.rage-mode {
+    filter: hue-rotate(20deg) saturate(2);
+}
